@@ -53,3 +53,7 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# Rproj
+psych-stats-skills.Rproj
+.Rproj.user/
