@@ -15,17 +15,17 @@ description: Help a researcher choose an appropriate statistical test or model f
 
 | Outcome | Predictors / design | Skill |
 | :--- | :--- | :--- |
-| Continuous | Compare to a value | `t-tests/one-sample-t-test` |
-| Continuous | 2 independent groups | `t-tests/independent-t-test` |
-| Continuous | 2 related measures | `t-tests/paired-t-test` |
-| Continuous | 3+ independent groups | `anova/one-way-anova` |
-| Continuous | 2 factors, between | `anova/two-way-anova` |
-| Continuous | 3+ repeated conditions | `anova/repeated-measures-anova` |
-| Continuous | 1 continuous predictor | `correlation` or `regression/simple-linear-regression` |
-| Continuous | Several predictors | `regression/multiple-linear-regression` |
-| Binary | Predictors | `regression/logistic-regression` |
-| Categorical | Another categorical variable | `chi-square/chi-square-independence` |
-| Categorical | Expected proportions | `chi-square/chi-square-goodness-of-fit` |
+| Continuous | Compare to a value | `one-sample-t-test` |
+| Continuous | 2 independent groups | `independent-t-test` |
+| Continuous | 2 related measures | `paired-t-test` |
+| Continuous | 3+ independent groups | `one-way-anova` |
+| Continuous | 2 factors, between | `two-way-anova` |
+| Continuous | 3+ repeated conditions | `repeated-measures-anova` |
+| Continuous | 1 continuous predictor | `correlation` or `simple-linear-regression` |
+| Continuous | Several predictors | `multiple-linear-regression` |
+| Binary | Predictors | `logistic-regression` |
+| Categorical | Another categorical variable | `chi-square-independence` |
+| Categorical | Expected proportions | `chi-square-goodness-of-fit` |
 | Any | Nested/clustered or repeated with missing data | `multilevel-models` |
 | Continuous | Non-linear relationships | `generalized-additive-models` |
 

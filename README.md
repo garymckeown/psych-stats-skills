@@ -30,7 +30,7 @@ Rather than treating AI as a black-box answer generator, each skill instructs th
 
 ## Available Skills
 
-Skills are grouped by analysis family. Parent folders contain a router `SKILL.md`; each leaf folder holds a `SKILL.md` and `references/r-implementation.md`.
+Each analysis is its own skill folder (`skills/<name>/SKILL.md` plus `references/r-implementation.md`), so every skill can be discovered and installed individually. Family skills (`t-tests`, `correlation`, `chi-square`, `regression`, `anova`) are routers that point to the analysis skills listed beside them.
 
 | Skill family | Sub-skills |
 | :--- | :--- |
