@@ -30,17 +30,17 @@ Rather than treating AI as a black-box answer generator, each skill instructs th
 
 ## Available Skills
 
-Each analysis is its own skill folder (`skills/<name>/SKILL.md` plus `references/r-implementation.md`), so every skill can be discovered and installed individually. Family skills (`t-tests`, `correlation`, `chi-square`, `regression`, `anova`) are routers that point to the analysis skills listed beside them.
+Each analysis is its own skill folder (`skills/<name>/SKILL.md` plus `references/r-implementation.md`), so every skill can be discovered and installed individually. `choose-statistical-test` helps pick between them when the analysis is not obvious.
 
-| Skill family | Sub-skills |
+| Family | Sub-skills |
 | :--- | :--- |
 | `choose-statistical-test` | Triage by outcome type, predictors, and design. |
 | `data-screening` | Descriptives, missingness, outliers, and wide/long restructuring. |
-| `correlation` | `pearson-correlation`, `spearman-kendall-correlation` |
-| `chi-square` | `chi-square-independence`, `chi-square-goodness-of-fit` |
-| `t-tests` | `one-sample-t-test`, `independent-t-test`, `paired-t-test`, `cohens-d` |
-| `regression` | `simple-linear-regression`, `multiple-linear-regression`, `logistic-regression` |
-| `anova` | `one-way-anova`, `two-way-anova`, `repeated-measures-anova` |
+| Correlation | `pearson-correlation`, `spearman-kendall-correlation` |
+| Chi-square | `chi-square-independence`, `chi-square-goodness-of-fit` |
+| t-tests | `one-sample-t-test`, `independent-t-test`, `paired-t-test`, `cohens-d` |
+| Regression | `simple-linear-regression`, `multiple-linear-regression`, `logistic-regression` |
+| ANOVA | `one-way-anova`, `two-way-anova`, `repeated-measures-anova` |
 | `multilevel-models` | Mixed-effects models for nested and repeated data (`lme4`). |
 | `generalized-additive-models` | Non-linear smooths with `mgcv`. |
 | `apa-reporting` | Turning verified output into APA 7th Edition text and tables. |

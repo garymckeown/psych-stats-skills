@@ -21,7 +21,7 @@ description: Help a researcher choose an appropriate statistical test or model f
 | Continuous | 3+ independent groups | `one-way-anova` |
 | Continuous | 2 factors, between | `two-way-anova` |
 | Continuous | 3+ repeated conditions | `repeated-measures-anova` |
-| Continuous | 1 continuous predictor | `correlation` or `simple-linear-regression` |
+| Continuous | 1 continuous predictor | `pearson-correlation`, `spearman-kendall-correlation`, or `simple-linear-regression` |
 | Continuous | Several predictors | `multiple-linear-regression` |
 | Binary | Predictors | `logistic-regression` |
 | Categorical | Another categorical variable | `chi-square-independence` |
@@ -31,3 +31,12 @@ description: Help a researcher choose an appropriate statistical test or model f
 
 ## 3. Respond
 Recommend one primary analysis plus the fallback if assumptions fail, explain the choice in two or three sentences, and flag design problems (pseudo-replication, small samples, multiple testing). Suggest `data-screening` first when data have not been checked. Do not choose a test based on which gives p < .05.
+
+## 4. Boundaries and Hand-offs
+- **Two groups only:** use the t-tests; three or more groups or conditions need ANOVA.
+- **Continuous covariates (ANCOVA), mixed designs with missing data, or unbalanced repeated data:** use `multiple-linear-regression` or `multilevel-models`.
+- **Association between two variables:** `pearson-correlation` when linear and roughly normal; `spearman-kendall-correlation` for ordinal data, monotonic non-linear relations, or influential outliers. Two categorical variables need a chi-square test, not correlation.
+- **Paired/repeated categorical data** (e.g., before-after on the same people) need McNemar's test, which is not covered here; do not use chi-square.
+- **Repeated or clustered data** (participants within groups, repeated measures over time): `multilevel-models`; non-linear smooth relationships: `generalized-additive-models`.
+- **Count outcomes** need Poisson/negative binomial GLMs, which are not covered here; say so.
+- Correlation does not imply causation; state this where relevant. Always report effect sizes with confidence intervals.
