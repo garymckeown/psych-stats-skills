@@ -70,24 +70,40 @@ install.packages(c(
 ## Installation & Usage
 
 ### Option 1: CLI Install (Claude Code, Cursor, Codex, GitHub Copilot)
-Install the skill pack directly into your project or global agent directory:
+If you have Node.js installed, run:
 
 ```bash
 npx skills add garymckeown/psych-stats-skills
 ```
 
-Once installed, compatible coding and research agents automatically load the relevant skill when you ask about an analysis in your workspace (e.g., RStudio, Positron, or VS Code).
+Compatible agents then load the relevant skill automatically when you ask about an analysis in your workspace (e.g., RStudio, Positron, or VS Code).
 
-### Option 2: Manual Repository Clone
-Clone the repository into your project's agent skills folder (e.g., `.claude/skills/`, `.cursor/skills/`, or `.github/skills/`):
+### Option 2: R Console (no Node.js or Git required)
+From your R project, run this in the console. It copies each skill folder into `.claude/skills/`; change `dest` to the skills folder your tool reads (for example `.agents/skills` or `.github/skills`). Existing skills with the same names are overwritten.
 
-```bash
-git clone [https://github.com/garymckeown/psych-stats-skills.git](https://github.com/garymckeown/psych-stats-skills.git)
+```r
+local({
+  dest <- ".claude/skills"
+  zip <- tempfile(fileext = ".zip")
+  download.file("https://github.com/garymckeown/psych-stats-skills/archive/refs/heads/main.zip", zip, mode = "wb")
+  tmp <- tempfile(); unzip(zip, exdir = tmp)
+  dir.create(dest, recursive = TRUE, showWarnings = FALSE)
+  file.copy(list.files(file.path(tmp, "psych-stats-skills-main", "skills"), full.names = TRUE),
+            dest, recursive = TRUE, overwrite = TRUE)
+})
 ```
 
-### Option 3: Web Chat Interfaces (Claude, ChatGPT, Gemini)
+### Option 3: Manual Clone
+Clone anywhere, then copy the *contents* of the repository's `skills/` folder into your tool's skills folder, so that each skill sits directly inside it (e.g., `.claude/skills/paired-t-test/SKILL.md`). Do not clone straight into the skills folder, as the extra `skills/` level stops agents finding them.
+
+```bash
+git clone https://github.com/garymckeown/psych-stats-skills.git
+cp -r psych-stats-skills/skills/* .claude/skills/
+```
+
+### Option 4: Web Chat Interfaces (Claude, ChatGPT, Gemini)
 1. Browse to the relevant `skills/<skill-name>/SKILL.md` file in this repository.
-2. Copy the raw markdown content (or download the file) and attach it to a session or custom Project/Gem.
+2. Copy the raw markdown content (or download the file) and attach it to a session or custom Project/Gem. Include `references/r-implementation.md` as well.
 3. Provide your research design, variable structure, and anonymized summary output.
 
 ---
