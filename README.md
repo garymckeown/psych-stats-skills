@@ -30,17 +30,40 @@ Rather than treating AI as a black-box answer generator, each skill instructs th
 
 ## Available Skills
 
-| Skill | Scope |
-| :--- | :--- |
-| `data-screening` | Data hygiene, missing data diagnostics, outlier inspection, and tidy restructuring. |
-| `assumption-checks` | Distributional checks, homoscedasticity, linearity, and multicollinearity diagnostics. |
-| `t-tests` | Independent (Welch/Student), paired, and one-sample *t*-tests with Cohen's *d* / Hedges' *g*. |
-| `anova` | One-way, factorial, and repeated-measures ANOVA, contrasts, and post-hoc corrections. |
-| `correlation-regression` | Parametric/non-parametric correlations, multiple regression, and model diagnostics. |
-| `categorical-analysis` | Chi-square tests of independence/goodness-of-fit, Fisher's exact test, and odds ratios. |
-| `apa-reporting` | Translating verified statistical output into APA 7th Edition prose and summary tables. |
+Skills are grouped by analysis family. Parent folders contain a router `SKILL.md`; each leaf folder holds a `SKILL.md` and `references/r-implementation.md`.
 
-*(Update rows above to match your active skill directories.)*
+| Skill family | Sub-skills |
+| :--- | :--- |
+| `choose-statistical-test` | Triage by outcome type, predictors, and design. |
+| `data-screening` | Descriptives, missingness, outliers, and wide/long restructuring. |
+| `correlation` | `pearson-correlation`, `spearman-kendall-correlation` |
+| `chi-square` | `chi-square-independence`, `chi-square-goodness-of-fit` |
+| `t-tests` | `one-sample-t-test`, `independent-t-test`, `paired-t-test`, `cohens-d` |
+| `regression` | `simple-linear-regression`, `multiple-linear-regression`, `logistic-regression` |
+| `anova` | `one-way-anova`, `two-way-anova`, `repeated-measures-anova` |
+| `multilevel-models` | Mixed-effects models for nested and repeated data (`lme4`). |
+| `generalized-additive-models` | Non-linear smooths with `mgcv`. |
+| `apa-reporting` | Turning verified output into APA 7th Edition text and tables. |
+
+## Required Packages (R)
+
+The R reference files use the packages below. Install what you need for the skills you use:
+
+```r
+install.packages(c(
+  "easystats", "ggplot2", "tidyverse",    # core workflow, plotting, wrangling
+  "ggdist",                               # half-violin/raincloud plots (see::geom_violinhalf)
+  "car", "emmeans", "rstatix",            # ANOVA, post hoc tests, non-parametric follow-ups
+  "afex",                                 # repeated-measures ANOVA
+  "lme4", "lmerTest",                     # multilevel models
+  "mgcv", "gratia",                       # generalized additive models
+  "logistf",                              # Firth logistic regression (separation)
+  "naniar",                               # missing-data diagnostics
+  "robustbase"                            # robust regression
+))
+```
+
+`easystats` loads `performance`, `report`, `effectsize`, `parameters`, `modelbased`, `correlation`, `datawizard`, and `see`.
 
 ---
 
