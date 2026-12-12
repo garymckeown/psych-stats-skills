@@ -9,7 +9,7 @@ library(ggplot2)
 ```
 
 ## 1. Fit Base R `t.test()` & Extract Cohen's d via `easystats`
-`effectsize::effectsize()` converts a base R `htest` object from `t.test()` directly into Cohen's *d* with 95% confidence intervals, preserving the variance assumption of the `t.test()` call:
+`effectsize::cohens_d()` computes Cohen's *d* with 95% confidence intervals from the same formula and data as `t.test()`. Match `pooled_sd` to the variance assumption of the `t.test()` call:
 
 ```r
 # Ensure grouping variable y is a two-level factor
@@ -21,7 +21,8 @@ z$y <- as.factor(z$y)
 t_model <- t.test(x ~ y, data = z, var.equal = TRUE)
 
 # Extract Cohen's d and 95% CI directly from the base R t.test object
-d_res <- effectsize::effectsize(t_model)
+# (htest objects from the formula interface do not retain the data, so call cohens_d() on the formula)
+d_res <- effectsize::cohens_d(x ~ y, data = z, pooled_sd = TRUE)   # pooled_sd = FALSE for Welch/unpooled
 print(d_res)
 
 # Optional: Interpret magnitude using standard benchmarks (e.g., Cohen, 1988)
@@ -85,7 +86,7 @@ p +
     fontface = "bold",
     fill = "white",
     color = "#111111",
-    label.size = 0.3
+    linewidth = 0.3
   ) +
   labs(
     title = "Group Distributions and Standardized Mean Difference",

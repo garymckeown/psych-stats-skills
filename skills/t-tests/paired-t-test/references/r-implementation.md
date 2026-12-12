@@ -21,11 +21,11 @@ t_model <- t.test(z$x, z$y, paired = TRUE)
 
 ```r
 # Formal normality check on the paired difference scores
-norm_check <- performance::check_normality(t_model)
+lm_equiv   <- lm(I(x - y) ~ 1, data = z)
+norm_check <- performance::check_normality(lm_equiv)   # residuals = difference scores minus their mean
 print(norm_check)
 
 # Optional: Full visual assumption diagnostics (Q-Q plot of difference scores & influential pairs)
-lm_equiv <- lm(I(x - y) ~ 1, data = z)
 performance::check_model(lm_equiv)
 ```
 
@@ -40,7 +40,7 @@ report::report(t_model)
 
 ```r
 wilcox_model <- wilcox.test(z$x, z$y, paired = TRUE, conf.int = TRUE)
-report::report(wilcox_model)
+parameters::model_parameters(wilcox_model)   # report::report() can fail on wilcox.test objects with conf.int = TRUE
 effectsize::rank_biserial(z$x, z$y, paired = TRUE)
 ```
 
@@ -62,14 +62,14 @@ ggplot(z_long, aes(x = condition, y = value, fill = condition)) +
   # Half-violins offset outward for each condition
   see::geom_violinhalf(
     data = subset(z_long, condition == "x"),
-    aes(x = as.numeric(condition) - 0.12),
+    position = position_nudge(x = -0.15),
     flip = TRUE,
     alpha = 0.45,
     trim = FALSE
   ) +
   see::geom_violinhalf(
     data = subset(z_long, condition == "y"),
-    aes(x = as.numeric(condition) + 0.12),
+    position = position_nudge(x = 0.15),
     alpha = 0.45,
     trim = FALSE
   ) +

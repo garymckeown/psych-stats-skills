@@ -40,7 +40,7 @@ report::report(t_model)
 
 ```r
 wilcox_model <- wilcox.test(z$x, mu = y, conf.int = TRUE)
-report::report(wilcox_model)
+parameters::model_parameters(wilcox_model)   # report::report() can fail on wilcox.test objects with conf.int = TRUE
 effectsize::rank_biserial(z$x, mu = y)
 ```
 

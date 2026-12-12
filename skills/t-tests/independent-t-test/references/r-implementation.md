@@ -24,14 +24,15 @@ Evaluate both normality and homogeneity of variance directly on the `htest` obje
 
 ```r
 # Formal assumption checks
-norm_check <- performance::check_normality(t_model)
-var_check  <- performance::check_homogeneity(t_model)
+# Note: htest objects from the formula interface do not retain the data, so check the equivalent linear model
+lm_equiv   <- lm(x ~ y, data = z)
+norm_check <- performance::check_normality(lm_equiv)
+var_check  <- performance::check_homogeneity(lm_equiv)
 
 print(norm_check)
 print(var_check)
 
 # Optional: Full visual assumption diagnostic panel (Q-Q plot, homogeneity, influential observations)
-lm_equiv <- lm(x ~ y, data = z)
 performance::check_model(lm_equiv)
 ```
 
@@ -39,14 +40,14 @@ performance::check_model(lm_equiv)
 - **If normality passes** (even if `var_check` flags unequal variances, since Welch's *t*-test adjusts degrees of freedom for heteroscedasticity), generate the automated APA summary via `easystats::report()`:
 
 ```r
-report::report(t_model)
+report::report(t_model, data = z)   # data = z lets report() compute the effect size
 ```
 
 - **If normality is violated or extreme outliers distort group means**, provide the non-parametric Wilcoxon rank-sum (Mann-Whitney *U*) alternative and rank-biserial effect size:
 
 ```r
 wilcox_model <- wilcox.test(x ~ y, data = z, conf.int = TRUE)
-report::report(wilcox_model)
+parameters::model_parameters(wilcox_model)   # report::report() can fail on wilcox.test objects with conf.int = TRUE
 effectsize::rank_biserial(x ~ y, data = z)
 ```
 
