@@ -1,0 +1,8 @@
+{
+  "name": "psych-stats-skills",
+  "description": "Agent skills for classic psychology statistics in R: t-tests, correlation, chi-square, regression, ANOVA, multilevel models, GAMs, data screening, and APA 7th reporting.",
+  "author": { "name": "Gary McKeown", "url": "https://github.com/garymckeown" },
+  "license": "MIT",
+  "repository": "https://github.com/garymckeown/psych-stats-skills",
+  "keywords": ["statistics", "psychology", "R", "APA", "research-methods"]
+}

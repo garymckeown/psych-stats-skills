@@ -1,0 +1,12 @@
+{
+  "name": "psych-stats-skills",
+  "description": "Statistics skills for psychology and behavioural researchers",
+  "owner": { "name": "Gary McKeown", "url": "https://github.com/garymckeown" },
+  "plugins": [
+    {
+      "name": "psych-stats-skills",
+      "source": "./",
+      "description": "19 skills for classic psychology statistics in R with APA 7th reporting."
+    }
+  ]
+}
